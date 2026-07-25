@@ -1,0 +1,171 @@
+/* =========================================================================
+   style.css — Engineering Tools Hub
+   Palette professionnelle, coins arrondis, cartes, animations légères.
+   ========================================================================= */
+
+:root {
+    --eth-primary: #2563EB;
+    --eth-primary-dark: #1D4ED8;
+    --eth-accent: #0EA5E9;
+    --eth-success: #16A34A;
+    --eth-warning: #F59E0B;
+    --eth-text: #0F172A;
+    --eth-muted: #64748B;
+    --eth-bg-card: #FFFFFF;
+    --eth-border: #E2E8F0;
+    --eth-radius: 16px;
+}
+
+/* Typographie générale */
+html, body, [class*="css"] {
+    font-family: "Segoe UI", "Inter", -apple-system, sans-serif;
+}
+
+/* Boutons : coins arrondis + transition douce */
+.stButton > button {
+    border-radius: 12px !important;
+    border: 1px solid var(--eth-border);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-weight: 600;
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+}
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--eth-primary), var(--eth-accent));
+    border: none;
+}
+
+/* Conteneurs "carte" natifs Streamlit (st.container(border=True)) */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--eth-radius) !important;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+}
+
+/* En-tête de page */
+.eth-page-header {
+    margin-bottom: 1.5rem;
+    animation: eth-fade-in 0.4s ease;
+}
+.eth-page-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--eth-text);
+}
+.eth-page-subtitle {
+    font-size: 1rem;
+    color: var(--eth-muted);
+    margin-top: 0.25rem;
+}
+
+/* Cartes statistiques (accueil / dashboard) */
+.eth-stat-card {
+    background: var(--eth-bg-card);
+    border: 1px solid var(--eth-border);
+    border-radius: var(--eth-radius);
+    padding: 1.25rem;
+    text-align: center;
+    animation: eth-fade-in 0.5s ease;
+}
+.eth-stat-icon { font-size: 1.6rem; }
+.eth-stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--eth-primary);
+    margin: 0.25rem 0;
+}
+.eth-stat-label {
+    font-size: 0.85rem;
+    color: var(--eth-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Cartes outils */
+.eth-tool-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.eth-tool-icon { font-size: 1.8rem; }
+.eth-tool-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--eth-text);
+}
+.eth-tool-badges { margin-top: 0.3rem; }
+.eth-tool-description {
+    color: var(--eth-muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0.75rem 0;
+    min-height: 2.5em;
+}
+
+/* Badges */
+.eth-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-right: 0.35rem;
+}
+.eth-badge-available { background: #DCFCE7; color: var(--eth-success); }
+.eth-badge-soon { background: #FEF3C7; color: var(--eth-warning); }
+
+/* État vide */
+.eth-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    border: 2px dashed var(--eth-border);
+    border-radius: var(--eth-radius);
+    animation: eth-fade-in 0.4s ease;
+}
+.eth-empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.eth-empty-title { font-size: 1.15rem; font-weight: 700; color: var(--eth-text); }
+.eth-empty-text { color: var(--eth-muted); margin-top: 0.4rem; }
+
+/* Hero section (accueil) */
+.eth-hero {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem 1rem;
+    animation: eth-fade-in 0.6s ease;
+}
+.eth-hero-logo { font-size: 3.2rem; }
+.eth-hero-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--eth-primary), var(--eth-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0.3rem 0;
+}
+.eth-hero-tagline { font-size: 1.1rem; color: var(--eth-muted); margin-bottom: 0.5rem; }
+.eth-hero-description { max-width: 640px; margin: 0 auto; color: var(--eth-muted); }
+
+/* Cartes de plan tarifaire */
+.eth-plan-card {
+    border-radius: var(--eth-radius);
+    padding: 1.5rem;
+    border: 1px solid var(--eth-border);
+    text-align: center;
+}
+.eth-plan-name { font-size: 1.3rem; font-weight: 800; }
+.eth-plan-price { font-size: 1.6rem; font-weight: 900; margin: 0.5rem 0; }
+
+/* Animation générale */
+@keyframes eth-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    border-right: 1px solid var(--eth-border);
+}
